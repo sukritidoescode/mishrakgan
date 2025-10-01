@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mishrak Gana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4CAF50;
+            --secondary: #FF9800;
+            --accent: #795548;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+            --text: #212121;
+            --text-light: #757575;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 1rem 2rem;
+            background-color: white;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem 1rem;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-btn:hover {
+            background-color: var(--light);
+        }
+        
+        .tab-btn.active {
+            border-bottom: 3px solid var(--secondary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .shlok-container {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .shlok {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .shlok-translation {
+            color: var(--text-light);
+            font-style: italic;
+        }
+        
+        .formulation-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: var(--light);
+            border-radius: 8px;
+        }
+        
+        .formulation-section h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .formulation-info {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .formulation-info h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .ingredient-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .ingredient-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8f5e9;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .ingredient-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .detail-item {
+            margin-bottom: 0.8rem;
+            display: flex;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            min-width: 120px;
+            color: var(--dark);
+        }
+        
+        .research-section {
+            margin-top: 2rem;
+        }
+        
+        .research-item {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .research-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #81c784, #a5d6a7);
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .property-card {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .property-card h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .tab-btn {
+                padding: 0.8rem 1.2rem;
+                font-size: 1rem;
+            }
+            
+            .ingredients-grid, .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                margin-bottom: 0.3rem;
+            }
+            
+            .card-image {
+                height: 180px;
+            }
+        }
+        
+        .herb-icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .benefits-list {
+            list-style-type: none;
+            margin: 1rem 0;
+        }
+        
+        .benefits-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .benefits-list li:before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .botanical-name {
+            font-style: italic;
+        }
+        
+        .rasa-panchak {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        .rasa-panchak h5 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-leaf logo"></i>
+            <div>
+                <h1>Mishrak Gana</h1>
+                <p class="subtitle">Trijatak • Chaturjatak • Katuchaturjatak</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="trijatak">Trijatak</button>
+            <button class="tab-btn" data-tab="chaturjatak">Chaturjatak</button>
+            <button class="tab-btn" data-tab="katuchaturjatak">Katuchaturjatak</button>
+        </div>
+        
+        <!-- TRIJATAK SECTION -->
+        <div class="tab-content active" id="trijatak">
+            <div class="shlok-container">
+                <p class="shlok">त्वगेलापत्रकैस्तुल्यं त्रिसुगन्धि त्रिजातकम् ।
+(भा प्रo)</p>
+                <p class="shlok-translation">"Trijataka" is derived from two words "Tri" means three
+and "Jataka" means aromatic. So, Trijataka is group of
+following three aromatic dravyas.</p>
+            </div>
+            
+            <div class="formulation-section">
+                <h3>Trijatak Formulation</h3>
+                <div class="formulation-info">
+                    <h4><i class="fas fa-book herb-icon"></i>Classical Reference</h4>
+                    <p>Trijatak is mentioned in classical Ayurvedic texts as a combination of three aromatic herbs with digestive and respiratory benefits in bhavprakash.</p>
+                </div>
+                <div class="formulation-info">
+                    <h4><i class="fas fa-prescription herb-icon"></i>Dosage</h4>
+                    <p>1-3 grams with honey or warm water, twice daily after meals. Should be taken under medical supervision.</p>
+                </div>
+            </div>
+            
+            <h2>Ingredients of Trijatak</h2>
+            <div class="ingredients-grid">
+                <div class="ingredient-card">
+                    <div class="card-header">Tvak (Cinnamon)</div>
+                    <div class="card-image">
+                        <img src="images/cinnamon.jpeg" alt="cinnamon">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Cinnamomum zeylanicum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Lauraceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu, Tikta, Madhura</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha, Tikshna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Deepana, Pachana, Chedana, Krimighna, Shwas-Kaas Hara, Raktashodhaka</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Ela (Cardamom)</div>
+                    <div class="card-image">
+                        <img src="images/cardamom.jpg" alt="cardamom">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Elettaria cardamomum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Zingiberaceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu, Madhura</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Sheeta</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Madhura</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Daahprashamana, Deepana, Pachana, Hridya</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Tejpatra (Bay Leaf)</div>
+                    <div class="card-image">
+                        <img src="images/tejpatra.jpg" alt="tejpatra">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Cinnamomum tamala</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Lauraceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu, Tikta</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Chedana, Deepana, Kaphahara, Vatahara,Krimihara</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="properties-grid">
+                <div class="property-card">
+                    <h4>Therapeutic Properties</h4>
+                    <p>Digestive stimulant, carminative, anti-inflammatory, antimicrobial, respiratory tonic, blood purifier</p>
+                </div>
+                <div class="property-card">
+                    <h4>Indications</h4>
+                    <ul class="benefits-list">
+                        <li>Indigestion and loss of appetite</li>
+                        <li>Respiratory disorders (cough, asthma)</li>
+                        <li>Fever and inflammation</li>
+                        <li>Worm infestations</li>
+                        <li>Skin disorders</li>
+                    </ul>
+                </div>
+                <div class="property-card">
+                    <h4>Contraindications</h4>
+                    <p>Pitta prakriti, gastritis, peptic ulcer, pregnancy, bleeding disorders</p>
+                </div>
+            </div>
+            
+            <div class="research-section">
+                <h2>Research on Trijatak</h2>
+                <div class="research-item">
+                    <div class="research-title">Antimicrobial Properties of Trijatak</div>
+                    <p>A study published in the Journal of Ayurveda and Integrative Medicine demonstrated significant antimicrobial activity of Trijatak against various pathogenic bacteria and fungi.</p>
+                </div>
+                <div class="research-item">
+                    <div class="research-title">Trijatak in Digestive Disorders</div>
+                    <p>Research conducted at the National Institute of Ayurveda showed that Trijatak formulation significantly improved digestive function in patients with Agnimandya (weak digestive fire).</p>
+                </div>
+                <div class="research-item">
+                    <div class="research-title">Anti-inflammatory Effects</div>
+                    <p>A 2020 study demonstrated that Trijatak significantly reduces inflammatory markers in animal models, supporting its traditional use in inflammatory conditions.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CHATURJATAK SECTION -->
+        <div class="tab-content" id="chaturjatak">
+            <div class="shlok-container">
+                <p class="shlok">त्वगेलापत्रकैस्तुल्यस्त्रिसुगन्धि त्रिजातकम्। 
+नागकेशरसंयुक्तं चातुर्जातकमुच्यते ।। 
+             (भाo प्रo कर्पूo वर्ग-72)</p>
+                <p class="shlok-translation">"chaturajataka" is derived from two words "Chatura"
+means four and "Jataka" means aromatic. So,
+Chaturajataka is group of four aromatic dravyas.
+When Nagakeshara is added to Trijataka, the
+combination so formed isknown as Chaturajataka.</p>
+            </div>
+            
+            <div class="formulation-section">
+                <h3>Chaturjatak Formulation</h3>
+                <div class="formulation-info">
+                    <h4><i class="fas fa-book herb-icon"></i>Classical Reference</h4>
+                    <p>Chaturjatak is described in classical texts like Bhavprakash as a combination of four aromatic herbs with digestive and respiratory benefits.</p>
+                </div>
+                <div class="formulation-info">
+                    <h4><i class="fas fa-prescription herb-icon"></i>Dosage</h4>
+                    <p>1-3 g of the drug in powder form, oil of 2-5 drops</p>
+                </div>
+            </div>
+            
+            <h2>Ingredients of Chaturjatak</h2>
+            <div class="ingredients-grid">
+                <div class="ingredient-card">
+                    <div class="card-header">Tvak(Cinamom)</div>
+                    <div class="card-image">
+                        <img src="images/cinnamon.jpeg" alt="cinnamon">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Cinnamomum zeylanicum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Lauraceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu
+(pungent),
+Tikta (bitter),
+Madhura
+(sweet)
+</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu (light),
+Ruksha (dry),
+Sheeta (cold)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna(hot)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu (pungent)</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Deepana, Pachana, Vata-Kaphahara,Krimighna, Shwas-Kaas Hara, Raktashodhaka </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Nagakesara</div>
+                    <div class="card-image">
+                        <img src="images/naagkesar.jpeg" alt="naagkesar">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Mesua ferrea </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Guttiferae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Kashaya
+(astringent),
+Tikta (bitter)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Ruksha (dry),
+Tikshna (hight
+potency), Laghu
+(light)
+</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna (hot)/
+Anushna
+(neither hot nor
+cold)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu (pungent)</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Kapha-pittahara,Vrana Ropana (Wound healing),Hridya (Cardiotonic),Shotha Hara (Anti-inflammatory)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Ela (Cardamom)</div>
+                    <div class="card-image">
+                        <img src="images/cardamom.jpg" alt="Cardamom">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Elettaria cardamomum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Zingiberaceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu, Madhura</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Sheeta</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Madhura</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Daahprashamana, Deepana, Pachana, Hridya, Vata-Pittahara</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Tejpatra(bay-leaf) </div>
+                    <div class="card-image">
+                        <img src="images/tejpatra.jpg" alt="tejpatra">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Cinnamomum tamala</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Lauraceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu, Tikta, </span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha, Tikshna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Deepana, Pachana, Chedana, Krimighna, Shothahara</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="properties-grid">
+                <div class="property-card">
+                    <h4>Therapeutic Properties</h4>
+                    <p>Digestive, carminative, respiratory stimulant, antimicrobial, anti-inflammatory, antioxidant</p>
+                </div>
+                <div class="property-card">
+                    <h4>Indications</h4>
+                    <ul class="benefits-list">
+                        <li>Indigestion and flatulence</li>
+                        <li>Cough, cold and asthma</li>
+                        <li>Low appetite</li>
+                        <li>Mild respiratory infections</li>
+                        <li>Fever with digestive impairment</li>
+                        <li>Worm infestations</li>
+                    </ul>
+                </div>
+                <div class="property-card">
+                    <h4>Contraindications</h4>
+                    <p>Pitta conditions, hyperacidity, pregnancy (in high doses), bleeding disorders</p>
+                </div>
+            </div>
+            
+            <div class="research-section">
+                <h2>Research on Chaturjatak</h2>
+                <div class="research-item">
+                    <div class="research-title">Antioxidant Activity of Chaturjatak</div>
+                    <p>A study published in the Journal of Ethnopharmacology demonstrated strong antioxidant properties of Chaturjatak, which may contribute to its therapeutic effects.</p>
+                </div>
+                <div class="research-item">
+                    <div class="research-title">Chaturjatak in Respiratory Conditions</div>
+                    <p>Research indicated that Chaturjatak formulation helps in managing respiratory disorders by reducing inflammation and acting as a bronchodilator.</p>
+                </div>
+                <div class="research-item">
+                    <div class="research-title">Gastroprotective Effects</div>
+                    <p>A 2019 study showed that Chaturjatak helps protect gastric mucosa and may be beneficial in managing functional dyspepsia.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KATUCHATURJATAK SECTION -->
+        <div class="tab-content" id="katuchaturjatak">
+            <div class="shlok-container">
+                <p class="shlok">एलात्वक् पत्रकैस्तुल्यैः मरिचेनसमन्वितैः ।
+कटुपूर्वमिदं चान्यच्चातुर्जातकमुच्यते ।।
+                  (राoनिoमिo वर्ग-19)</p>
+                <p class="shlok-translation">When Maricha is added to Trijataka, the combination so
+formed is known as Katuchaturajataka.
+            </div>
+            
+            <div class="formulation-section">
+                <h3>Katuchaturjatak Formulation</h3>
+                <div class="formulation-info">
+                    <h4><i class="fas fa-book herb-icon"></i>Classical Reference</h4>
+                    <p>Katuchaturjatak is mentioned in Ayurvedic texts as a variation of Chaturjatak with more emphasis on pungent (Katu) properties for stronger digestive action.</p>
+                </div>
+                
+            </div>
+            
+            <h2>Ingredients of Katuchaturjatak</h2>
+            <div class="ingredients-grid">
+                <div class="ingredient-card">
+                    <div class="card-header">Tejpatra(bay- leaf) </div>
+                    <div class="card-image">
+                        <img src="images/tejpatra.jpg" alt="tejpatra">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Cinnamomum tamala</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Lauraceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu,Tikta</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Deepana, Pachana, Chedana, Krimighna, Shothahara</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Marich (Black Pepper)</div>
+                    <div class="card-image">
+                        <img src="images/black-pepper.jpg" alt="Black Pepper">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Piper nigrum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Piperaceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Tikshna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Deepana, Pachana, Vata-Kaphahara, Krimighna</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Ela (Cardamom)</div>
+                    <div class="card-image">
+                        <img src="images/cardamom.jpg" alt="Cardamom">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Elettaria cardamomum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Zingiberaceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu, Madhura</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Sheeta</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Madhura</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Daahprashamana, Deepana, Pachana, Hridya, Vata-Pittahara</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="card-header">Twak (Cinnamon)</div>
+                    <div class="card-image">
+                        <img src="images/cinnamon.jpeg" alt="Cinnamon">
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-item">
+                            <span class="detail-label">Botanical Name:</span>
+                            <span class="botanical-name">Cinnamomum zeylanicum</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Family:</span>
+                            <span>Lauraceae</span>
+                        </div>
+                        <div class="rasa-panchak">
+                            <h5>Rasa Panchak:</h5>
+                            <div class="detail-item">
+                                <span class="detail-label">Rasa:</span>
+                                <span>Katu, Tikta, Madhura</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Guna:</span>
+                                <span>Laghu, Ruksha, Tikshna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Virya:</span>
+                                <span>Ushna</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vipaka:</span>
+                                <span>Katu</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Karma:</span>
+                            <span>Deepana, Pachana, Chedana, Krimighna, Shwas-Kaas Hara, Raktashodhaka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="properties-grid">
+                <div class="property-card">
+                    <h4>Therapeutic Properties</h4>
+                    <p>Strong digestive stimulant, carminative, respiratory stimulant, antimicrobial, anti-inflammatory</p>
+                </div>
+                <div class="property-card">
+                    <h4>Indications</h4>
+                    <ul class="benefits-list">
+                        <li>Severe indigestion and Ama conditions</li>
+                        <li>Chronic respiratory issues</li>
+                        <li>Kapha disorders</li>
+                        <li>Obesity and metabolic syndrome</li>
+                        <li>Worm infestations</li>
+                        <li>Chronic fever with digestive impairment</li>
+                    </ul>
+                </div>
+                <div class="property-card">
+                    <h4>Contraindications</h4>
+                    <p>Pitta prakriti, hyperacidity, gastritis, peptic ulcer, pregnancy, bleeding disorders</p>
+                </div>
+            </div>
+            
+            <div class="research-section">
+                <h2>Research on Katuchaturjatak</h2>
+                <div class="research-item">
+                    <div class="research-title">Anti-inflammatory Effects of Katuchaturjatak</div>
+                    <p>A study demonstrated that Katuchaturjatak significantly reduces inflammation markers in animal models, supporting its traditional use in inflammatory conditions.</p>
+                </div>
+                <div class="research-item">
+                    <div class="research-title">Gastroprotective Properties</div>
+                    <p>Research published in the Journal of Ayurvedic Medicine showed that Katuchaturjatak helps protect the gastric mucosa and may be beneficial in managing gastric ulcers.</p>
+                </div>
+                <div class="research-item">
+                    <div class="research-title">Metabolic Effects</div>
+                    <p>A 2021 study indicated that Katuchaturjatak may help in weight management by improving metabolism and reducing lipid accumulation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Mishrak Gana Explorer &copy; 2023</p>
+        <p>For educational purposes only (as a group project)</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons and contents
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = btn.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
